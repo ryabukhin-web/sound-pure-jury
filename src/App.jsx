@@ -1,33 +1,27 @@
-import "./assets/styles/index.css";
-import { AuthProvider  } from "./context/AuthContext";
-import AppLogo from "./components/layout/AppLogo";
-import AppTitle from "./components/layout/AppTitle";
-import AppForm from "./components/layout/AppForm";
-import AppYearPanel from "./components/layout/AppYearPanel";
-import AppBack from "./components/layout/AppBack";
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { ProtectedRoute } from './components/layout/ProtectedRoute';
+import LoginPage from './pages/LoginPage';
+import VotingPage from './pages/VotingPage';
 
-const App = () => {
-  return (
+const App = () => (
+  <BrowserRouter>
     <AuthProvider>
-      <div className="login">
-        <div className="main">
-          <div className="main__wrapper">
-            <div className="login__logo">
-              <AppLogo className="logo_center" />
-            </div>
-            <div className="login__title">
-              <AppTitle className="title_center">Вход для жюри</AppTitle>
-            </div>
-            <div className="login__form">
-              <AppForm />
-            </div>
-          </div>
-        </div>
-        <AppYearPanel />
-        <AppBack className="back_center" />
-      </div>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/voting/:categoryId?"
+          element={
+            <ProtectedRoute>
+              <VotingPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/" element={<Navigate to="/voting" replace />} />
+        <Route path="*" element={<Navigate to="/voting" replace />} />
+      </Routes>
     </AuthProvider>
-  );
-};
+  </BrowserRouter>
+);
 
 export default App;
