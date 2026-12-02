@@ -1,4 +1,4 @@
-const AppButton = () => {
+const AppYearPanel = () => {
   return (
     <div className="year-panel">
       <div className="year-panel__text">
@@ -10,4 +10,4 @@ const AppButton = () => {
   );
 };
 
-export default AppButton;
+export default AppYearPanel;

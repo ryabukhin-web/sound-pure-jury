@@ -1,34 +1,39 @@
-import { useState } from "react";
-import { fakeLogin } from "../../api/auth";
-import AppButton from "../ui/AppButton";
-import AppFormField from "../ui/AppFormField";
-import { cx } from "../../utils";
+import { useState } from 'react';
+import { useAuth } from '../../hooks/useAuth';
+import AppButton from '../ui/AppButton';
+import AppFormField from '../ui/AppFormField';
+import { cx } from '../../utils';
 
 const AppForm = ({ className }) => {
-  const [login, setLogin] = useState("");
-  const [password, setPassword] = useState("");
+  const { login } = useAuth();
+  const [loginValue, setLoginValue] = useState('');
+  const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError(null);
     setIsSubmitting(true);
     try {
-      await fakeLogin({ login, password }); // потом заменить на API
+      await login({ login: loginValue, password});
+    } catch (err) {
+      setError(err.message ?? 'Не удалось войти');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className={cx("form", className)}>
+    <form onSubmit={handleSubmit} className={cx('form', className)}>
       <AppFormField
         label="Логин"
         id="login"
         name="login"
         type="text"
         autoComplete="username"
-        value={login}
-        onChange={(e) => setLogin(e.target.value)}
+        value={loginValue}
+        onChange={(e) => setLoginValue(e.target.value)}
         required
       />
       <AppFormField
@@ -41,8 +46,13 @@ const AppForm = ({ className }) => {
         onChange={(e) => setPassword(e.target.value)}
         required
       />
+      {error && (
+        <div className="form__error" role="alert">{error}</div>
+      )}
       <div className="form__button">
-        <AppButton type="submit">{isSubmitting ? "Вход…" : "Войти"}</AppButton>
+        <AppButton type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Вход…' : 'Войти'}
+        </AppButton>
       </div>
     </form>
   );

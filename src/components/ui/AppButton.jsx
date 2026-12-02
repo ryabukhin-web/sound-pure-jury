@@ -1,8 +1,8 @@
 import { cx } from "../../utils";
 
-const AppButton = ({ className, children }) => {
+const AppButton = ({ className, type='button', children, ...rest }) => {
   return (
-    <button type="submit" className={cx("button", className)}>
+    <button type={type} className={cx("button", className)} {...rest}>
       <span>{children}</span>
     </button>
   );

@@ -1,15 +1,14 @@
 import "./assets/styles/index.css";
-import { IndexContextProvider } from "./context/index-context";
+import { AuthProvider  } from "./context/AuthContext";
 import AppLogo from "./components/layout/AppLogo";
 import AppTitle from "./components/layout/AppTitle";
 import AppForm from "./components/layout/AppForm";
 import AppYearPanel from "./components/layout/AppYearPanel";
 import AppBack from "./components/layout/AppBack";
 
-
 const App = () => {
   return (
-    <IndexContextProvider>
+    <AuthProvider>
       <div className="login">
         <div className="main">
           <div className="main__wrapper">
@@ -27,7 +26,7 @@ const App = () => {
         <AppYearPanel />
         <AppBack className="back_center" />
       </div>
-    </IndexContextProvider>
+    </AuthProvider>
   );
 };
 
